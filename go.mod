@@ -2,7 +2,7 @@ module main
 
 go 1.20
 
-require github.com/popmonkey/irdata v0.1.0
+require github.com/popmonkey/irdata v0.6.0
 
 require (
 	git.mills.io/prologic/bitcask v1.0.2 // indirect

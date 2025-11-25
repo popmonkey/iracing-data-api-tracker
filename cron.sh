@@ -6,11 +6,12 @@ GO_BIN=/usr/local/go/bin/go
 
 SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
 KEYFILE=${1}
-DOC_DIR=${2:-${SCRIPT_DIR}/../iracing-data-api-doc}
+CREDSFILE=${2}
+DOC_DIR=${3:-${SCRIPT_DIR}/../iracing-data-api-doc}
 
 pushd $SCRIPT_DIR
 
-${GO_BIN} run fetch.go ${KEYFILE} .creds ${DOC_DIR}
+${GO_BIN} run fetch.go ${KEYFILE} ${CREDSFILE} ${DOC_DIR}
 
 pushd ${DOC_DIR}
 

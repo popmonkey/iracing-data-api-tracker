@@ -30,7 +30,7 @@ func main() {
 	api.EnableCache(cacheDir)
 
 	if _, err := os.Stat(credsFn); err != nil {
-		irdata.SaveProvidedCredsToFile(keyFn, credsFn, irdata.CredsFromTerminal{})
+		api.AuthAndSaveProvidedCredsToFile(keyFn, credsFn, irdata.CredsFromTerminal{})
 	}
 
 	err := api.AuthWithCredsFromFile(keyFn, credsFn)
